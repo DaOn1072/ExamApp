@@ -1,7 +1,7 @@
 import AntDesign from "@expo/vector-icons/AntDesign";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Tabs } from "expo-router";
+import { router, Tabs } from "expo-router";
 import React from "react";
 import { StyleSheet } from "react-native";
 
@@ -40,12 +40,17 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="list"
+        name="customer"
         options={{
           title: "목록확인",
           tabBarIcon: ({ focused }) => (
             <Ionicons name="list" color={focused ? "black" : "gray"} size={24} />
           ),
+        }}
+        listeners={{
+          tabPress: () => {
+            router.push("/(tabs)/customer/list");
+          },
         }}
       />
     </Tabs>

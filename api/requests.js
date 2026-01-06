@@ -3,6 +3,7 @@
 const requests = {
   // name: path
   customerCreate: "/customer/create",
+  customerList: "/customer/list",
   productList: "/product/list",
   productRead: "/product/read",
   searchProduct: "/product/search",

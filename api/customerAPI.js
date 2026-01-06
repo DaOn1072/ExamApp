@@ -38,3 +38,15 @@ export const login = async (loginData) => {
     alert("로그인 중 오류가 발생했습니다.");
   }
 };
+
+export const getMembers = async () => {
+  // axios로 서버와 통신
+  try {
+    const response = await backendServer.get(requests.customerList);
+
+    return response.data;
+  } catch (error) {
+    console.error("에러발생: ", error);
+    alert("멤버 목록 조회 중 오류가 발생했습니다.");
+  }
+};

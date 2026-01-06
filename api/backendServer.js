@@ -6,7 +6,12 @@ import axios from "axios";
 //만약 프로젝트 내부에서 백엔드 서버 이외에 날씨 API나 Map API 등을 이용하며 각각 다른 설정을 가진
 //서버에 접속해야 한다면 인스턴스를 여러 개 만들어서 작업할 수 있다.
 
-export const API_SERVER_HOST = "http://127.0.0.1:9500";
+// 실기기에서 요청하는 경우 - ip 주소로 요청
+//export const API_SERVER_HOST = "http://127.168.14.59:9500";
+
+// 에뮬레이터에서 작업하는 경우  - 에뮬레이터입장에서 로컬호스트는 127.0.0.1이 아니라
+// 10.0.2.2 이다.
+export const API_SERVER_HOST = "http://10.0.2.2:9500";
 const backendServer = axios.create({
   baseURL: API_SERVER_HOST, // 접속할 서버의 주소
   headers: {
